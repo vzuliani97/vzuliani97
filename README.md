@@ -126,20 +126,22 @@ Built for a real store: the demo runs on 44 pieces from the public catalog of Jo
 
 ## What I have worked on
 
-**Full Stack Developer · Inversiones Zuliani S.A.S. (Yamesi)** · Medellín · May 2020 – Present
-- Proposed and built the store's accounting and invoicing system, replacing spreadsheets and paper receipts; the business uses it for around 15 invoices a day.
-- Deployed it with Docker on AWS EC2, with documents and images in S3, HTTPS, and network access controlled through security groups, SSH and VPN. Since 2023, as a contractor, I support, fix, test and update it.
+**Full Stack Developer · Yamesi Jewelry** · Medellín · May 2020 – Present
+- Proposed and built the jewelry store's accounting and invoicing system, replacing spreadsheets and paper receipts for gold, inventory and invoicing; it records about 15 invoices a day.
+- Deployed it with Docker on AWS (EC2, RDS, S3, ALB, Route 53, CloudFront and CloudWatch), with HTTPS and network access restricted through security groups, SSH and VPN. Since 2023, as a contractor, I provide production support, maintenance, new features and integrations.
 
-**Junior DevOps Engineer · The Big Group** · Sydney · Oct 2024 – Mar 2026 · part-time
-- Supported deployment and maintenance of AWS services for payments, digital operations and hospitality in an English-speaking international team, with CI/CD pipelines, Docker and Kubernetes.
-- Investigated production incidents through logs and monitoring, and applied access controls to cloud resources.
+**Junior DevOps Engineer · The Big Group** · Sydney · Oct 2024 – Apr 2026 · part-time · international team, in English
+- Supported the deployment and maintenance of AWS services for payments, digital operations and hospitality on Kubernetes (EKS), ECS/Fargate and Lambda, with Helm, ECR, API Gateway and RDS.
+- Worked with Terraform and CI/CD pipelines to automate deployments and releases, and investigated production incidents with Datadog, CloudWatch and ELK logs.
 
 **Software Developer (Full Stack / Cloud) · Código Digital Codi S.A.S.** · Medellín · Oct 2021 – Feb 2023
-- Developed full-stack modules and Node.js APIs for transactional platforms, white-label iGaming platforms for several countries and healthcare applications with Angular, React, TypeScript, PHP and MySQL; built a B2B API secured with key pairs and IP allowlisting; and managed AWS infrastructure and deployments from staging to production with EC2, VPC, VPN, EKS, Terraform, Docker and GitLab CI/CD.
-- Worked on the real-time sports betting and casino integration of the point-of-sale portal: the live-odds frontend, the provider integration, the betting backend (bet validation, balance and settlement) and its infrastructure.
+- Developed full-stack modules and Node.js/TypeScript REST APIs with Angular, React, PHP and MySQL for transactional, white-label iGaming (several countries) and healthcare platforms; built a partner B2B API secured with JWT, key pairs and IP allowlisting.
+- Configured AWS infrastructure (EC2, VPC, VPN, EKS) with Terraform and deployed from staging to production with Docker, Kubernetes and GitLab CI/CD; worked on the real-time sports betting and casino integration of a point-of-sale portal.
 
 **Software Developer · LaCompay Colombia** · Medellín · Nov 2020 – Apr 2021
-- Contributed to the development of features for a C++ payment gateway, focused on transaction processing.
+- Contributed to C++ features of a payment gateway, focused on transaction processing.
+
+**Ways of working:** Agile (Scrum, Kanban, Scrumban, SAFe), Lean, code review with pull requests, Git (GitFlow and trunk-based), production support in international teams.
 
 ## Stack
 
