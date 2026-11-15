@@ -1,20 +1,20 @@
-<a href="https://vzuliani97.github.io"><img src="assets/banner.jpg" width="100%" alt="Valter Zuliani, Software Engineer: Full Stack, Cloud, DevOps and Security. A terminal shows 74, 69 and 15 passing tests in three repositories and a Lighthouse score of 100."></a>
+<a href="https://valterzuliani.com"><img src="assets/banner.jpg" width="100%" alt="Valter Zuliani, Software Engineer: Full Stack, Cloud, DevOps and Security. A terminal shows 74, 69 and 15 passing tests in three repositories and a Lighthouse score of 100."></a>
 
 <p align="center">
-  <a href="https://vzuliani97.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-vzuliani97.github.io-0f766e?style=for-the-badge"></a>
+  <a href="https://valterzuliani.com"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-valterzuliani.com-0f766e?style=for-the-badge"></a>
   <a href="https://www.linkedin.com/in/valter-zuliani-70152a97"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Valter_Zuliani-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
   <img alt="Open to remote work and relocation" src="https://img.shields.io/badge/Open_to-remote_work_and_relocation-b7791f?style=for-the-badge">
 </p>
 
 # Hi, I'm Valter
 
-**Software Engineer: Full Stack, Cloud, DevOps & Security.** I build, deploy and operate full-stack applications, APIs and cloud infrastructure with TypeScript, Node.js, React and AWS, and I test their security: my Advanced Diploma in Cyber Security, applied to my own systems.
+**Software Engineer | Full Stack, Cloud & DevOps | Application Security.** I build and maintain business applications in production with TypeScript, Node.js, React and SQL, and I deploy and operate them on AWS with Docker, Kubernetes and Terraform, in Colombia and Australia. I also test their security: my Australian Advanced Diploma in Cyber Security, applied to my own systems.
 
 **Try it online:** [Yamesi Core](https://yamesi.netlify.app) · [NekoBet](https://nekobet.netlify.app) (its live board opens without an account). Free hosting with synthetic data: the first visit can take about a minute.
 
 Systems Engineer (Universidad de Medellín) · Advanced Diploma of IT in Cyber Security (Australia, AQF Level 6)
 
-Medellín, Colombia · Authorized to work in Europe · Open to remote work and relocation · Spanish and Italian native, English C1
+Medellín, Colombia · Open to remote work and relocation · Spanish and Italian native, English C1
 
 | 158 | Since 2020 | 100 | C1 |
 |:---:|:---:|:---:|:---:|
@@ -126,17 +126,17 @@ Built for a real store: the demo runs on 44 pieces from the public catalog of Jo
 
 ## What I have worked on
 
-**Full Stack Developer · Yamesi Jewelry** · Medellín · May 2020 – Present
-- Proposed and built the jewelry store's accounting and invoicing system, replacing spreadsheets and paper receipts for gold, inventory and invoicing; it records about 15 invoices a day.
+**Full Stack Developer · Yamesi Jewelry** · Medellín · May 2020 – Present · alongside my other roles
+- Proposed, designed and built with React, Node.js and PostgreSQL the system that replaced the jewelry store's spreadsheets and paper records: inventory, gold tracking, invoicing and accounting. It is in production and records about 15 invoices a day.
 - Deployed it with Docker on AWS (EC2, RDS, S3, ALB, Route 53, CloudFront and CloudWatch), with HTTPS and network access restricted through security groups, SSH and VPN. Since 2023, as a contractor, I provide production support, maintenance, new features and integrations.
 
 **Junior DevOps Engineer · The Big Group** · Sydney · Oct 2024 – Apr 2026 · part-time · international team, in English
-- Supported the deployment and maintenance of AWS services for payments, digital operations and hospitality on Kubernetes (EKS), ECS/Fargate and Lambda, with Helm, ECR, API Gateway and RDS.
+- Member of the Sydney IT team of this events and hospitality company: supported the deployment and maintenance of its internal platforms for payments, café operations and staff management, on Kubernetes (EKS), ECS/Fargate and Lambda, with Helm, ECR, API Gateway and RDS.
 - Worked with Terraform and CI/CD pipelines to automate deployments and releases, and investigated production incidents with Datadog, CloudWatch and ELK logs.
 
 **Software Developer (Full Stack / Cloud) · Código Digital Codi S.A.S.** · Medellín · Oct 2021 – Feb 2023
-- Developed full-stack modules and Node.js/TypeScript REST APIs with Angular, React, PHP and MySQL for transactional, white-label iGaming (several countries) and healthcare platforms; built a partner B2B API secured with JWT, key pairs and IP allowlisting.
-- Configured AWS infrastructure (EC2, VPC, VPN, EKS) with Terraform and deployed from staging to production with Docker, Kubernetes and GitLab CI/CD; worked on the real-time sports betting and casino integration of a point-of-sale portal.
+- Developed full-stack modules and Node.js/TypeScript REST APIs with Angular, React, PHP and MySQL for transactional platforms and digital services (top-ups, online betting and healthcare); built a partner B2B API secured with JWT, key pairs and IP allowlisting.
+- Configured AWS infrastructure (EC2, VPC, VPN, EKS) with Terraform and deployed from staging to production with Docker, Kubernetes and GitLab CI/CD; worked on the real-time integration of an external provider into a point-of-sale portal.
 
 **Software Developer · LaCompay Colombia** · Medellín · Nov 2020 – Apr 2021
 - Contributed to C++ features of a payment gateway, focused on transaction processing.
@@ -183,10 +183,10 @@ Built for a real store: the demo runs on 44 pieces from the public catalog of Jo
 
 **Systems Engineering** (Ingeniería de Sistemas) · Universidad de Medellín, Colombia · 2018 – 2023
 
-**Advanced Diploma of Information Technology (Cyber Security)**, ICT60220 · AQF Level 6 · ACBI, Sydney · 2024 – 2026 · completed
+**Advanced Diploma of Information Technology (Cyber Security)**, ICT60220 · AQF Level 6 · ACBI, Sydney · 2024 – 2026 · awarded June 2026
 - Units include penetration testing (ICTCYS603), cyber security risk assessment (ICTCYS608), identity management (ICTCYS604), cyber security operations (ICTCYS602), compliance with cyber security standards and law (ICTCYS606), virtualised security infrastructure (ICTCYS612) and secure encryption (ICTNWK537).
 - Applied to my own systems in [applied-cybersecurity](https://github.com/vzuliani97/applied-cybersecurity): a penetration test, a risk register and an identity and access review.
 
 **General English Program (C1)** · Victory Institute, Sydney · 2023 – 2024
 
-<sub>Portfolio projects are independent reconstructions with no employer code. Their data is synthetic (production systems are confidential), except the Yamesi Core demo catalog (© Inversiones Zuliani S.A.S., used with permission).</sub>
+<sub>Portfolio projects are public rebuilds of my work at each company, with no employer code. Their data is synthetic (production systems are confidential), except the Yamesi Core demo catalog (© Inversiones Zuliani S.A.S., used with permission).</sub>
