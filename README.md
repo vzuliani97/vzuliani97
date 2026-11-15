@@ -14,7 +14,7 @@
 
 Systems Engineer (Universidad de Medellín) · Advanced Diploma of IT in Cyber Security (Australia, AQF Level 6)
 
-Medellín, Colombia · Open to remote work and relocation · Spanish and Italian native, English C1
+Medellín, Colombia · Authorized to work in Europe · Open to remote work and relocation · Spanish and Italian native, English C1
 
 | 158 | Since 2020 | 100 | C1 |
 |:---:|:---:|:---:|:---:|
