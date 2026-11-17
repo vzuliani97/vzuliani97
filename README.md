@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://valterzuliani.com"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-valterzuliani.com-0f766e?style=for-the-badge"></a>
-  <a href="https://www.linkedin.com/in/valter-zuliani-70152a97"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Valter_Zuliani-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+  <a href="https://www.linkedin.com/in/valterzuliani"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Valter_Zuliani-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
   <img alt="Open to remote work and relocation" src="https://img.shields.io/badge/Open_to-remote_work_and_relocation-b7791f?style=for-the-badge">
 </p>
 
@@ -107,7 +107,13 @@ Built for a real store: the demo runs on 44 pieces from the public catalog of Jo
 
 **[Try it online](https://nekobet.netlify.app)** · [Case study](https://vzuliani97.github.io/work/nekobet/) · [Source](https://github.com/vzuliani97/nekobet) · [Every process, step by step](https://github.com/vzuliani97/nekobet#processes-step-by-step) · [Concurrency experiment](https://github.com/vzuliani97/nekobet/blob/main/docs/concurrency-experiment.md) (local and reproducible, not a production benchmark) · [Design walkthrough](https://github.com/vzuliani97/nekobet/blob/main/DESIGN_WALKTHROUGH.md)
 
-### Applied Cyber Security · My Diploma, Applied to My Own Apps
+### Applied Cyber Security · My Diploma, Applied to My Own Apps, and Two Live Labs
+
+**Attack them yourself, in the browser:**
+- **[Cloud breach range](https://valterzuliani.com/cloud/)**: the AWS chain behind the 2019 Capital One breach. An SSRF in a link preview reaches the EC2 metadata service, takes the role's credentials and downloads customer data from S3. Switch on a URL allowlist, IMDSv2, a least-privilege role, a VPC endpoint bucket policy or GuardDuty with automatic session revocation, and watch where the chain breaks. A real IAM policy evaluator and signed S3 requests underneath; vulnerable and fixed stacks in Terraform, with Checkov as a CI gate.
+- **[API attack range](https://valterzuliani.com/range/)**: six flaws from the OWASP API Security Top 10 (BOLA, JWT `alg: none`, mass assignment, brute force, BFLA and a race condition), each with a switch between vulnerable and fixed.
+
+Both show the attacker's side and the server's or AWS's side live, run on fictional data inside the visitor's browser, and expose nothing vulnerable online.
 
 **What it is for:** three units of my Advanced Diploma in Cyber Security applied to NekoBet, Yamesi and the OpsCircuit cluster: penetration testing (ICTCYS603), risk assessment (ICTCYS608) and identity management (ICTCYS604).
 
@@ -120,9 +126,9 @@ Built for a real store: the demo runs on 44 pieces from the public catalog of Jo
 
 **Online too:** Yamesi and NekoBet keep these controls on the internet and add exact CORS, a Content Security Policy limited to their API, per-client request limits, and a database-name check before any data reset.
 
-`12 findings, all fixed` · `9 scored with CVSS 3.1` · `OWASP WSTG` · `38 attacks in both apps' CI` · `risk register` · `identity review`
+`12 findings, all fixed` · `9 scored with CVSS 3.1` · `OWASP WSTG` · `38 attacks in both apps' CI` · `2 live labs` · `IAM` · `IMDSv2` · `GuardDuty` · `Checkov`
 
-[Overview](https://github.com/vzuliani97/applied-cybersecurity) · [Risk register](https://github.com/vzuliani97/applied-cybersecurity/blob/main/RISK_REGISTER.md) · [Identity review](https://github.com/vzuliani97/applied-cybersecurity/blob/main/IDENTITY_REVIEW.md) · [Methodology](https://github.com/vzuliani97/applied-cybersecurity/blob/main/METHODOLOGY.md)
+**[Breach the cloud live](https://valterzuliani.com/cloud/)** · **[Attack the API live](https://valterzuliani.com/range/)** · [Overview](https://github.com/vzuliani97/applied-cybersecurity) · [Cloud range code and Terraform](https://github.com/vzuliani97/applied-cybersecurity/tree/main/cloud-breach-range) · [Risk register](https://github.com/vzuliani97/applied-cybersecurity/blob/main/RISK_REGISTER.md) · [Identity review](https://github.com/vzuliani97/applied-cybersecurity/blob/main/IDENTITY_REVIEW.md) · [Methodology](https://github.com/vzuliani97/applied-cybersecurity/blob/main/METHODOLOGY.md)
 
 ## What I have worked on
 
@@ -178,6 +184,8 @@ Built for a real store: the demo runs on 44 pieces from the public catalog of Jo
 ![Kyverno](https://img.shields.io/badge/Kyverno-1F6FEB?style=flat-square)
 ![cosign](https://img.shields.io/badge/cosign_(Sigstore)-2E3B4E?style=flat-square)
 ![CVSS 3.1](https://img.shields.io/badge/CVSS_3.1-B91C1C?style=flat-square)
+![Checkov](https://img.shields.io/badge/Checkov-6B4FBB?style=flat-square)
+![GuardDuty](https://img.shields.io/badge/AWS_GuardDuty-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
 
 ## Education
 
