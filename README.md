@@ -197,4 +197,4 @@ Both show the attacker's side and the server's or AWS's side live, run on fictio
 
 **General English Program (C1)** · Victory Institute, Sydney · 2023 – 2024
 
-<sub>Portfolio projects are public rebuilds of my work at each company, with no employer code. Their data is synthetic (production systems are confidential), except the Yamesi Core demo catalog (© Inversiones Zuliani S.A.S., used with permission).</sub>
+<sub>Portfolio projects are public rebuilds of my work at each company, with no employer code. Their data is synthetic (production systems are confidential), except the Yamesi Core demo catalog (© Inversiones Yamesi S.A.S., used with permission).</sub>
