@@ -1,4 +1,4 @@
-<a href="https://valterzuliani.com"><img src="assets/banner.jpg" width="100%" alt="Valter Zuliani, Software Engineer: Full Stack, Cloud, DevOps and Security. A terminal shows 74, 69 and 15 passing tests in three repositories and a Lighthouse score of 100."></a>
+<a href="https://valterzuliani.com"><img src="assets/banner.svg" width="100%" alt="Valter Zuliani, Cloud and DevSecOps Engineer: AWS, Kubernetes, Terraform, CI/CD and security. Every system built, attacked and torn down in a real AWS account."></a>
 
 <p align="center">
   <a href="https://valterzuliani.com"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-valterzuliani.com-0f766e?style=for-the-badge"></a>
@@ -6,108 +6,72 @@
   <img alt="Open to remote work and relocation" src="https://img.shields.io/badge/Open_to-remote_work_and_relocation-b7791f?style=for-the-badge">
 </p>
 
-# Hi, I'm Valter
+# Valter Zuliani · Cloud & DevSecOps Engineer
 
-**Software Engineer | Full Stack, Cloud & DevOps | Application Security.** I build and maintain business applications in production with TypeScript, Node.js, React and SQL, and I deploy and operate them on AWS with Docker, Kubernetes and Terraform, in Colombia and Australia. I also test their security: my Australian Advanced Diploma in Cyber Security, applied to my own systems.
+I design, ship and operate workloads on **AWS** with **Terraform**, **Kubernetes** and **CI/CD**, with security built in from the first commit. I treat infrastructure claims as things to prove: every system below is created, attacked and destroyed in a real AWS account from GitHub Actions, and its numbers come from those runs.
 
-**Try it online:** [Yamesi Core](https://yamesi.netlify.app) · [NekoBet](https://nekobet.netlify.app) (its live board opens without an account). Free hosting with synthetic data: the first visit can take about a minute.
+Before that I spent five years building transactional software (payments, betting, invoicing) in Colombia and on an infrastructure team in Sydney, which is why I care about idempotency, failure modes and what an on-call engineer sees at 3 a.m.
 
-Systems Engineer (Universidad de Medellín) · Advanced Diploma of IT in Cyber Security (Australia, AQF Level 6)
+Medellín, Colombia · Open to remote work and relocation · Authorized to work in Europe · Spanish and Italian native, English C1
 
-Medellín, Colombia · Authorized to work in Europe · Open to remote work and relocation · Spanish and Italian native, English C1
-
-| 158 | Since 2020 | 100 | C1 |
+| 4 | 0 | 12 | 2020 |
 |:---:|:---:|:---:|:---:|
-| automated tests across 3 portfolio systems (74 + 69 + 15) | professional software experience | mobile Lighthouse on 3 routes of my portfolio, measured 1 Nov 2026 | English, with native Spanish and Italian |
+| systems rehearsed end to end on real AWS from CI | resources left behind after each ephemeral run | security findings in my own systems, all fixed | building and running software in production since |
 
-## Selected work
+## How I work
 
-### Yamesi Core · Business Operations & Traceability System
+- **Evidence over claims.** Load tests, game days, outage and canary drills run against real AWS; results are recorded per run, and anything not run is marked as such.
+- **Guardrails before speed.** Deploys go through GitHub OIDC (no stored keys), a permissions boundary that denies costly or risky services, and a human approval on every apply.
+- **Decisions written down.** Each project has an architecture document with requirements, alternatives and costs, ADRs for the contested trade-offs, runbooks and blameless rehearsal logs.
+- **AI as an accelerator, not an author of decisions.** I use Claude Code to implement; requirements, cost and security limits, review and verification are mine.
 
-<a href="https://vzuliani97.github.io/work/yamesi/"><img src="assets/yamesi-sell.jpg" width="100%" alt="Yamesi Core point of sale: catalog photos with reference, weight and size, and the sale summary with each piece's photo"></a>
+## Cloud and platform engineering
 
-**What it is for:** the counter of an 18k gold jewelry store. Find a piece by photo, reference or size; sell it with a Colombian-style invoice; keep the catalog and its photos current; record petty cash with receipts; and balance the drawer every night.
+### Cloud Event Gateway · Secure asynchronous ingestion on AWS
 
-**What I built:**
-- Data model in plain SQL: gold lots in milligrams, gap-free invoice numbers, VAT per line, closings and an audit log.
-- NestJS API with roles, Zod validation, idempotent invoices, row and advisory locks, and a login lockout.
-- React point of sale, an inventory portal with drag-and-drop photos, petty cash with receipts, closing and reports.
-- Invoice PDF with each piece's photo, a CUFE calculation that matches the DIAN example and a QR. For demonstration only: not transmitted to or validated by the DIAN.
-- Docker Compose, CI with CodeQL, Gitleaks and an image-metadata check, and a simulated business day (`make demo`).
+Serverless document ingestion: an IAM/SigV4 API, Lambda in Python, S3 with KMS, EventBridge, SQS with a dead-letter queue and DynamoDB, deployed with CloudFormation from GitHub Actions over OIDC.
 
-`74 tests` · `44 real catalog pieces` · `CUFE = DIAN example` · `NestJS` · `React` · `PostgreSQL` · `S3` · `PDFKit` · `Docker`
+- **Idempotent under at-least-once delivery:** conditional state transitions in DynamoDB; 100 documents each sent twice were verified exactly once, with zero server errors.
+- **Load:** k6 with my own SigV4 signer checked against botocore, 300 signed requests at 5/s: 100% accepted, HTTP p95 110 ms, end-to-end p95 4.1 s.
+- **Game day:** the worker alarm fired after 98 s, failed messages reached the DLQ without loss, and after the fix 20 of 20 documents verified with no duplicate effects.
+- Java 21 client signing SigV4 with the JDK only, 53 tests including fuzzing, SBOM and signed provenance verified at deploy.
 
-<table>
-  <tr>
-    <td width="33%"><a href="https://github.com/vzuliani97/yamesi#processes-step-by-step"><img src="assets/yamesi-inventory.jpg" alt="Inventory portal: the catalog with photos, stock value and filters"></a><br><sub>Inventory portal</sub></td>
-    <td width="33%"><a href="https://github.com/vzuliani97/yamesi#colombian-sales-invoice"><img src="assets/yamesi-invoice.jpg" alt="Invoice PDF: each line with the piece's photo, reference, serial and gold weight; CUFE and QR"></a><br><sub>Invoice PDF with each piece's photo</sub></td>
-    <td width="33%"><a href="https://github.com/vzuliani97/yamesi#3-petty-cash-with-receipts"><img src="assets/yamesi-petty-cash.jpg" alt="Petty cash with the receipt photos of the day"></a><br><sub>Petty cash with receipts</sub></td>
-  </tr>
-</table>
+[Case study](https://valterzuliani.com/cloud-event-gateway/) · [Source](https://github.com/vzuliani97/cloud-event-gateway) · [Game-day record](https://github.com/vzuliani97/cloud-event-gateway/blob/main/docs/game-day-2026-12-06.md)
 
-Built for a real store: the demo runs on 44 pieces from the public catalog of Joyería Yamesi, with their real reference, gold weight, size, price and photo.
+### OpsCircuit · Kubernetes delivery, admission control and GitOps on EKS
 
-<p>
-  <img src="assets/catalog/ani-sol-59.jpg" width="15%" alt="Solitaire ring">
-  <img src="assets/catalog/can-mel-55.jpg" width="15%" alt="Hoop earrings">
-  <img src="assets/catalog/dij-var-141.jpg" width="15%" alt="Heart pendant">
-  <img src="assets/catalog/an-dam-172.jpg" width="15%" alt="Ring">
-  <img src="assets/catalog/pul-63.jpg" width="15%" alt="Bracelet">
-  <img src="assets/catalog/top-ani-36.jpg" width="15%" alt="Butterfly studs">
-</p>
+<a href="https://valterzuliani.com/opscircuit/"><img src="assets/opscircuit-grafana.jpg" width="100%" alt="Grafana dashboard provisioned as code"></a>
 
-**[Try it online](https://yamesi.netlify.app)** · [Case study](https://vzuliani97.github.io/work/yamesi/) · [Source](https://github.com/vzuliani97/yamesi) · [Every process, step by step](https://github.com/vzuliani97/yamesi#processes-step-by-step) · [Design walkthrough](https://github.com/vzuliani97/yamesi/blob/main/DESIGN_WALKTHROUGH.md)
+- **Real EKS, ephemeral:** Terraform creates the cluster, the rehearsal runs, and the same CI run destroys it with zero leftovers.
+- **Progressive delivery:** an Argo Rollouts canary promoted a good release in 21 s and aborted a broken one in 33 s.
+- **Supply chain:** images signed keylessly with cosign; Kyverno rejects unsigned images at admission, and the test proves it.
+- **GitOps:** Argo CD synced in 10 s and reverted a manual change in 7 s.
+- Local lab on a 3-node kind cluster: Prometheus, Grafana and Alertmanager as code, NetworkPolicies, Pod Security, and an n8n incident pipeline (deduplication, retries, dead letters, replay) with a postmortem.
 
-### OpsCircuit · Cloud Delivery & Incident Automation Lab
+[Case study](https://valterzuliani.com/opscircuit/) · [Source](https://github.com/vzuliani97/opscircuit) · [Canary rehearsal](https://github.com/vzuliani97/opscircuit/blob/main/docs/drills/canary-rehearsal.md) · [Postmortem](https://github.com/vzuliani97/opscircuit/blob/main/docs/incidents/2026-10-30-postmortem.md)
 
-<a href="https://vzuliani97.github.io/work/opscircuit/"><img src="assets/opscircuit-n8n.jpg" width="100%" alt="n8n incident intake: a real execution with every step green, from the Alertmanager webhook to the page to on-call"></a>
+### Lantern · Private EC2 service behind a VPN, observed and backed up
 
-**What it is for:** shows how a small team ships to Kubernetes, watches what is running, and turns a storm of alerts into one incident and one page, with drills that prove the recovery works.
+- **Private by two layers:** a security group that only admits WireGuard from known clients, and an app bound to the tunnel address; no SSH, administration through SSM only, IMDSv2 enforced.
+- **Observability:** CloudWatch agent metrics, logs, alarms and a dashboard; outage drill: app stopped → alarm in 118 s, restarted → OK in 118 s.
+- **Backups that restore:** SSE-KMS to a versioned, TLS-only S3 bucket; every run restores and compares checksums and files.
+- One CI run applies, tests and destroys it: 33 resources removed, zero leftovers. The two failed runs before the first pass are in a blameless [rehearsal log](https://github.com/vzuliani97/lantern/blob/main/docs/rehearsal-log.md).
 
-**What I built:**
-- A 3-node kind cluster with Kustomize overlays, Argo CD (GitOps), and Prometheus and Grafana provisioned as code.
-- Hardened workloads: non-root containers, NetworkPolicies, Pod Security Admission; Checkov with zero failed checks.
-- Outage and bad-release drills; found an alert that could never fire, fixed it and wrote the postmortem.
-- n8n incident workflow: authenticated webhook, validation, deduplication in PostgreSQL, enrichment, bounded retries, dead letters and replay.
-- Terraform for an AWS design (VPC, EKS, RDS, ECR), validated in CI and never applied.
+[Source](https://github.com/vzuliani97/lantern) · [Architecture and decisions](https://github.com/vzuliani97/lantern/blob/main/docs/architecture.md) · [AWS run](https://github.com/vzuliani97/lantern/actions/runs/48322922202)
 
-`15 integration tests` · `self-heal in 2 s` · `5 deliveries → 1 page` · `Kubernetes` · `Argo CD` · `Prometheus` · `Grafana` · `Terraform` · `n8n`
+### Platform Assurance · Security posture, cost and verified recovery
 
-<table>
-  <tr>
-    <td width="33%"><a href="https://github.com/vzuliani97/opscircuit#2-observe"><img src="assets/opscircuit-grafana.jpg" alt="Grafana dashboard provisioned as code"></a><br><sub>Grafana, provisioned as code</sub></td>
-    <td width="33%"><a href="https://github.com/vzuliani97/opscircuit#3-turn-alerts-into-one-incident-n8n"><img src="assets/opscircuit-n8n-notify.jpg" alt="n8n: service catalog, incident upsert and the page to on-call"></a><br><sub>n8n: enrich, deduplicate and page</sub></td>
-    <td width="33%"><a href="https://github.com/vzuliani97/opscircuit#5-practice-the-bad-day"><img src="assets/opscircuit-alerts.jpg" alt="Prometheus alert rules"></a><br><sub>Prometheus alert rules</sub></td>
-  </tr>
-</table>
+- Python CLI run from GitHub Actions with a read-only OIDC role (SecurityAudit plus four tag-scoped writes).
+- Found two real issues in my own account; fixed one through IaC and the rescan passed. Fixed a false positive in its own rules.
+- Drills: encryption drift detected and reverted, an expired EBS volume found and deleted by exact ID, and a PostgreSQL restore from SSE-KMS S3 validated by checksum and invariants (RTO under 1 s, no data loss); a tampered backup is refused before restoring.
 
-[Case study](https://vzuliani97.github.io/work/opscircuit/) · [Source](https://github.com/vzuliani97/opscircuit) · [Every process, step by step](https://github.com/vzuliani97/opscircuit#processes-step-by-step) · [Incident lab verification](https://github.com/vzuliani97/opscircuit/blob/main/docs/INCIDENT_AUTOMATION_VERIFICATION.md) · [Postmortem](https://github.com/vzuliani97/opscircuit/blob/main/docs/incidents/2026-10-30-postmortem.md)
+[Source](https://github.com/vzuliani97/platform-assurance) · [Latest AWS run](https://github.com/vzuliani97/platform-assurance/actions/runs/47840205103)
 
-### NekoBet · Live Sportsbook, Casino & Wallet Platform
+**Also:** [systems-operations-toolkit](https://github.com/vzuliani97/systems-operations-toolkit), Linux, network and container diagnostics with JSON output and an idempotent Ansible baseline. **Open source:** [a check contributed to Prowler](https://github.com/prowler-cloud/prowler/pulls?q=is%3Apr+author%3Avzuliani97), the open-source cloud security scanner (SQS queues without a dead-letter queue), in review.
 
-<a href="https://vzuliani97.github.io/work/nekobet/"><img src="assets/nekobet-betting.jpg" width="100%" alt="NekoBet live sportsbook: football, basketball, baseball and hockey with each sport's clock, moving odds, the bet slip and my bets"></a>
+## Security
 
-**What it is for:** a point-of-sale network where every store sells live sports bets, casino games and prepaid top-ups from one balance, from a portal or a partner API. Everything runs in real time; the production betting platforms I worked on and their data are confidential, so this public version runs on a simulated feed. The engineering goal is a balance that never goes wrong.
-
-**What I built:**
-- A real-time sportsbook for football, basketball, baseball and ice hockey, each with its own clock and scoring model (Poisson goals and runs, a normal model of points, overtime and extra innings), results, double chance, totals and both teams to score, `ODDS_CHANGED` refusals and every market settled once.
-- An event page with a live tracker drawn for each sport (pitch, court, diamond or rink) that flashes on every score.
-- Casino: a seamless wallet with idempotent, HMAC-signed provider callbacks and rollback tombstones; a lobby of five games with an animated slot machine.
-- Balance and ledger: one conditional `UPDATE`, `CHECK` constraints and append-only movements; idempotent sales; an HMAC-signed B2B API; a login lockout; CI images that Argo CD deploys in OpsCircuit.
-
-`69 tests` · `4 sports live` · `70 retries → 1 sale` · `NestJS` · `PostgreSQL` · `React` · `SSE` · `HMAC` · `Docker`
-
-<table>
-  <tr>
-    <td width="33%"><a href="https://github.com/vzuliani97/nekobet#2-place-a-live-bet"><img src="assets/nekobet-event.jpg" alt="Football event: live tracker on the pitch, scoreboard and every market"></a><br><sub>Football: live tracker and markets</sub></td>
-    <td width="33%"><a href="https://github.com/vzuliani97/nekobet#2-place-a-live-bet"><img src="assets/nekobet-basketball.jpg" alt="Basketball event: court tracker by quarter, winner and total points"></a><br><sub>Basketball: court tracker by quarter</sub></td>
-    <td width="33%"><a href="https://github.com/vzuliani97/nekobet#3-play-the-casino-seamless-wallet"><img src="assets/nekobet-casino.jpg" alt="Casino lobby and a slot machine paying x20 through the wallet"></a><br><sub>Casino: slot machine paying ×20</sub></td>
-  </tr>
-</table>
-
-**[Try it online](https://nekobet.netlify.app)** · [Case study](https://vzuliani97.github.io/work/nekobet/) · [Source](https://github.com/vzuliani97/nekobet) · [Every process, step by step](https://github.com/vzuliani97/nekobet#processes-step-by-step) · [Concurrency experiment](https://github.com/vzuliani97/nekobet/blob/main/docs/concurrency-experiment.md) (local and reproducible, not a production benchmark) · [Design walkthrough](https://github.com/vzuliani97/nekobet/blob/main/DESIGN_WALKTHROUGH.md)
-
-### Applied Cyber Security · My Diploma, Applied to My Own Apps, and Two Live Labs
+### Applied Cyber Security · Penetration test, risk register and two live attack labs
 
 **Attack them yourself, in the browser:**
 - **[Cloud breach range](https://valterzuliani.com/cloud/)**: the AWS chain behind the 2019 Capital One breach. An SSRF in a link preview reaches the EC2 metadata service, takes the role's credentials and downloads customer data from S3. Switch on a URL allowlist, IMDSv2, a least-privilege role, a VPC endpoint bucket policy or GuardDuty with automatic session revocation, and watch where the chain breaks. A real IAM policy evaluator and signed S3 requests underneath; vulnerable and fixed stacks in Terraform, with Checkov as a CI gate.
@@ -130,22 +94,40 @@ Both show the attacker's side and the server's or AWS's side live, run on fictio
 
 **[Breach the cloud live](https://valterzuliani.com/cloud/)** · **[Attack the API live](https://valterzuliani.com/range/)** · [Overview](https://github.com/vzuliani97/applied-cybersecurity) · [Cloud range code and Terraform](https://github.com/vzuliani97/applied-cybersecurity/tree/main/cloud-breach-range) · [Risk register](https://github.com/vzuliani97/applied-cybersecurity/blob/main/RISK_REGISTER.md) · [Identity review](https://github.com/vzuliani97/applied-cybersecurity/blob/main/IDENTITY_REVIEW.md) · [Methodology](https://github.com/vzuliani97/applied-cybersecurity/blob/main/METHODOLOGY.md)
 
-## What I have worked on
+## Applications I have built
 
-**Full Stack Developer · Yamesi Jewelry** · Medellín · May 2020 – Present · alongside my other roles
-- Proposed, designed and built with React, Node.js and PostgreSQL the system that replaced the jewelry store's spreadsheets and paper records: inventory, gold tracking, invoicing and accounting. It is in production and records about 15 invoices a day.
-- Deployed it with Docker on AWS (EC2, RDS, S3, ALB, Route 53, CloudFront and CloudWatch), with HTTPS and network access restricted through security groups, SSH and VPN. Since 2023, as a contractor, I provide production support, maintenance, new features and integrations.
+### Yamesi Core · Business operations and traceability
 
-**Junior DevOps Engineer · The Big Group** · Sydney · Oct 2024 – Apr 2026 · part-time · international team, in English
-- Member of the Sydney IT team of this events and hospitality company: supported the deployment and maintenance of its internal platforms for payments, café operations and staff management, on Kubernetes (EKS), ECS/Fargate and Lambda, with Helm, ECR, API Gateway and RDS.
-- Worked with Terraform and CI/CD pipelines to automate deployments and releases, and investigated production incidents with Datadog, CloudWatch and ELK logs.
+<a href="https://valterzuliani.com/yamesi/"><img src="assets/yamesi-sell.jpg" width="100%" alt="Yamesi Core point of sale: catalog photos with reference, weight and size, and the sale summary"></a>
+
+Rebuild of the system I designed for a gold jewelry store: gold lots in milligrams, gap-free invoice numbers, all-or-nothing sales with row locks in a fixed order, daily closing and an audit log. NestJS, React, PostgreSQL, S3; 74 tests in CI with CodeQL, Trivy and OWASP ZAP.
+
+**[Try it online](https://yamesi.netlify.app)** · [Case study](https://valterzuliani.com/yamesi/) · [Source](https://github.com/vzuliani97/yamesi)
+
+### NekoBet · Transaction integrity and B2B APIs
+
+<a href="https://valterzuliani.com/nekobet/"><img src="assets/nekobet-betting.jpg" width="100%" alt="NekoBet live sportsbook with moving odds and the bet slip"></a>
+
+Point-of-sale platform for live bets, casino and top-ups from one balance: an append-only ledger, a conditional UPDATE with a CHECK constraint that held under 70 concurrent sales against room for 50, and an HMAC-signed partner API with replay protection. 69 tests in CI.
+
+**[Try it online](https://nekobet.netlify.app)** · [Case study](https://valterzuliani.com/nekobet/) · [Source](https://github.com/vzuliani97/nekobet) · [Concurrency experiment](https://github.com/vzuliani97/nekobet/blob/main/docs/concurrency-experiment.md)
+
+## Experience
+
+**Junior DevOps Engineer · The Big Group** · Sydney · Oct 2024 – Apr 2026 · part-time (24 h/week) · international team, in English
+- Deployed, maintained and supported internal platforms for payments, café operations and staff management on Kubernetes (EKS), ECS/Fargate and Lambda, with Helm, ECR, API Gateway, RDS and DynamoDB.
+- Automated deployments and releases with Terraform and CI/CD pipelines, and investigated production incidents with Datadog, CloudWatch and ELK.
+
+**Full Stack Developer · Joyería Yamesi** · Medellín · May 2020 – Sep 2026 · employee until Dec 2022, then contractor, alongside other roles
+- Designed and built the system that replaced the store's spreadsheets and paper (inventory, gold tracking, invoicing and accounting); in production, about 15 invoices a day.
+- Deployed it with Docker on AWS (EC2, RDS, S3, ALB, Route 53, CloudFront and CloudWatch), with HTTPS and access restricted through security groups, SSH and VPN; production support, fixes and new features as a contractor.
 
 **Software Developer (Full Stack / Cloud) · Código Digital Codi S.A.S.** · Medellín · Oct 2021 – Feb 2023
-- Developed full-stack modules and Node.js/TypeScript REST APIs with Angular, React, PHP and MySQL for transactional platforms and digital services (top-ups, online betting and healthcare); built a partner B2B API secured with JWT, key pairs and IP allowlisting.
-- Configured AWS infrastructure (EC2, VPC, VPN, EKS) with Terraform and deployed from staging to production with Docker, Kubernetes and GitLab CI/CD; worked on the real-time integration of an external provider into a point-of-sale portal.
+- Provisioned AWS EC2, VPC/VPN and EKS with Terraform for payment and transactional applications; Docker, Kubernetes and GitLab CI/CD from staging to production.
+- Built Node.js/TypeScript APIs and full-stack modules, including a partner B2B API secured with JWT, key pairs and IP allowlisting.
 
 **Software Developer · LaCompay Colombia** · Medellín · Nov 2020 – Apr 2021
-- Contributed to C++ features of a payment gateway, focused on transaction processing.
+- C++ features of an e-commerce payment gateway; test automation in Azure DevOps with SonarQube; keys with AWS KMS and HSM; SQS and EventBridge with CloudFormation.
 
 **Ways of working:** Agile (Scrum, Kanban, Scrumban, SAFe), Lean, code review with pull requests, Git (GitFlow and trunk-based), production support in international teams.
 
