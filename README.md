@@ -23,7 +23,7 @@ Medellín, Colombia · Open to remote work and relocation · Authorized to work 
 - **Evidence over claims.** Load tests, game days, outage and canary drills run against real AWS; results are recorded per run, and anything not run is marked as such.
 - **Guardrails before speed.** Deploys go through GitHub OIDC (no stored keys), a permissions boundary that denies costly or risky services, and a human approval on every apply.
 - **Decisions written down.** Each project has an architecture document with requirements, alternatives and costs, ADRs for the contested trade-offs, runbooks and blameless rehearsal logs.
-- **AI as an accelerator, not an author of decisions.** I use Claude Code to implement; requirements, cost and security limits, review and verification are mine.
+- **AI as an accelerator, not an author of decisions.** I use Claude Code to implement. I set the architecture, requirements and cost and security limits, review every change and validate it with tests and rehearsals on real AWS. Example: an OpsCircuit drill showed the total-outage alert could never fire; I caught it and fixed it with an `absent()` rule.
 
 ## Cloud and platform engineering
 
